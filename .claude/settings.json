@@ -5,12 +5,12 @@
     "command": "~/.claude/statusline-command.sh"
   },
   "enabledPlugins": {
-    "context7@claude-plugins-official": true,
-    "feature-dev@claude-plugins-official": true,
+    "context7@claude-plugins-official": false,
+    "feature-dev@claude-plugins-official": false,
     "code-review@claude-plugins-official": true,
-    "php-lsp@claude-plugins-official": true,
+    "php-lsp@claude-plugins-official": false,
     "superpowers@claude-plugins-official": true,
-    "rust-analyzer-lsp@claude-plugins-official": true
+    "rust-analyzer-lsp@claude-plugins-official": false
   },
   "modelSettings": {
     "claude-opus-5-5": {
@@ -18,5 +18,12 @@
     }
   },
   "tui": "fullscreen",
-  "theme": "auto"
+  "theme": "auto",
+  "disableClaudeAiConnectors": true,
+  "attribution": {
+    "commit": ""
+  },
+  "permissions": {
+    "defaultMode": "auto"
+  }
 }
