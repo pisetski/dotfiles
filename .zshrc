@@ -42,7 +42,7 @@ alias p="pnpm"
 alias gp="git pull"
 alias air='$HOME/go/bin/air'
 alias oc='opencode'
-alias cc='claude'
+alias cc='DISABLE_TELEMETRY=1 claude'
 alias wm='workmux'
 alias python='python3'
 alias pip='pip3'
