@@ -19,3 +19,5 @@
 .config/opencode/node_modules/
 .config/opencode/plugins/workmux-status.ts
 .config/opencode/skills/
+.config/opencode/service.json
+.config/anthropic/
