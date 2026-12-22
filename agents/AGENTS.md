@@ -17,7 +17,7 @@
 ## Debugging
 
 - Reproduce first, then fix the root cause rather than the symptom.
-- Check one hypothesis at a time with the smallest probe or change.
+- When testing a fix, change one thing at a time so the result shows what worked.
 - After two failed fixes, stop and recheck your assumptions instead of trying a third.
 
 ## Testing
