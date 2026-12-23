@@ -6,23 +6,40 @@
       "apiKey": "lm-studio",
       "models": [
         {
-          "id": "google/gemma-4-12b-qat"
+          "id": "thinkingmachines/inkling-2-mini",
+          "reasoning": true,
+          "input": ["text", "image"],
+          "contextWindow": 32768,
+          "maxTokens": 8192,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": null,
+            "xhigh": "xhigh"
+          }
         },
         {
-          "id": "google/gemma-4-26b-a4b-qat"
+          "id": "qwen/qwen3.8-27b",
+          "reasoning": true,
+          "input": ["text", "image"],
+          "contextWindow": 32768,
+          "maxTokens": 8192,
+          "thinkingLevelMap": {
+            "off": "none",
+            "minimal": null,
+            "high": null,
+            "xhigh": "xhigh"
+          },
+          "samplingParamsByThinkingLevel": {
+            "off": {
+              "temperature": 0.7,
+              "top_p": 0.8
+            }
+          }
         },
         {
-          "id": "google/gemma-4-e4b"
-        }
-      ]
-    },
-    "llama-cpp": {
-      "baseUrl": "http://host.docker.internal:8080/v1",
-      "api": "openai-completions",
-      "apiKey": "llama",
-      "models": [
-        {
-          "id": "unsloth/gemma-4-26B-A4B-it-qat-GGUF:UD-Q4_K_XL"
+          "id": "qwen/qwen3-4b-2507",
+          "contextWindow": 32768,
+          "maxTokens": 8192
         }
       ]
     }

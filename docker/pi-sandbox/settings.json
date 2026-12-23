@@ -1,0 +1,11 @@
+{
+  "defaultProvider": "lmstudio",
+  "defaultModel": "thinkingmachines/inkling-2-mini",
+  "defaultThinkingLevel": "low",
+  "hideThinkingBlock": true,
+  "compaction": {
+    "reserveTokens": 12288,
+    "keepRecentTokens": 8000
+  },
+  "packages": ["npm:@gagansd/pi-web-search@0.5.3"]
+}
