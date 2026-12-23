@@ -15,6 +15,7 @@ cd "$(dirname "$0")"
 AGENTS_DIR=$(cd ../../agents && pwd)
 docker build -t pi-sandbox -f Dockerfile . >&2
 docker run --rm ${STDIN_FLAGS:+"$STDIN_FLAGS"} \
+  --memory 4g \
   -e PI_HOST_TMUX="${TMUX:-}" \
   -v "$TARGET_DIR:$CONTAINER_DIR" \
   -w "$CONTAINER_DIR" \
