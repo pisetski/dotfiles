@@ -11,6 +11,7 @@ links=(
   ".zprofile:.zprofile"
   ".zshrc:.zshrc"
   ".claude/agents:.claude/agents"
+  ".claude/commands:.claude/commands"
   ".claude/skills:.claude/skills"
   ".claude/settings.json:.claude/settings.json"
   ".claude/statusline-command.sh:.claude/statusline-command.sh"
@@ -35,6 +36,9 @@ link() {
 }
 
 command -v brew &> /dev/null || /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+if [[ -x /opt/homebrew/bin/brew ]]; then
+  eval "$(/opt/homebrew/bin/brew shellenv bash)"
+fi
 brew bundle --file="$DOTFILES_DIR/Brewfile"
 
 [[ -d "$HOME/.oh-my-zsh" ]] || sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
