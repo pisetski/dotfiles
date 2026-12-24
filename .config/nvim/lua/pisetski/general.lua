@@ -36,6 +36,7 @@ o.listchars = 'tab:>-,trail:·,extends:>,precedes:<' -- How to represent non-pri
 o.list = true                                       -- turn the above on
 o.formatoptions = o.formatoptions .. 'j'            -- Behave more reasonable when merging lines with J
 o.cmdheight = 0
+require('vim._core.ui2').enable()
 
 vim.api.nvim_create_autocmd(
   { 'bufread', 'bufnewfile' },
@@ -48,7 +49,7 @@ vim.api.nvim_create_autocmd(
 
 vim.cmd('set noshowmode')
 
-vim.api.nvim_command('au TextYankPost * silent! lua vim.highlight.on_yank()')
+vim.api.nvim_command('au TextYankPost * silent! lua vim.hl.hl_op()')
 -- Skip backwards compatibility routines and speed up loading.
 vim.g.skip_ts_context_commentstring_module = true
 

@@ -34,7 +34,7 @@ return {
     })
 
     -- Prevent LSP from overwriting the syntax highlighting
-    vim.highlight.priorities.semantic_tokens = 95
+    vim.hl.priorities.semantic_tokens = 95
 
     vim.lsp.inlay_hint.enable(false)
 
