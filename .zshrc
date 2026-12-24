@@ -66,8 +66,8 @@ path=(
 
 load_nvm() {
   unset -f nvm node npm npx
-  [ -s "$NVM_DIR/nvm.sh" ] && source "$NVM_DIR/nvm.sh"
-  [ -s "$NVM_DIR/bash_completion" ] && source "$NVM_DIR/bash_completion"
+  source "$BREW_PREFIX/opt/nvm/nvm.sh"
+  source "$BREW_PREFIX/opt/nvm/etc/bash_completion.d/nvm"
 }
 
 for command_name in nvm node npm npx; do

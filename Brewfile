@@ -2,7 +2,7 @@ tap "anomalyco/tap"
 tap "cormacrelf/tap"
 
 brew "git"
-brew "node@22"
+brew "nvm"
 brew "neovim"
 brew "fzf"
 brew "ripgrep"

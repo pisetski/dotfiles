@@ -48,6 +48,10 @@ for entry in "${links[@]}"; do
   link "${entry%%:*}" "${entry#*:}"
 done
 
+export NVM_DIR="$HOME/.config/nvm"
+mkdir -p "$NVM_DIR"
+NVM_SH="$(brew --prefix nvm)/nvm.sh" bash -c 'source "$NVM_SH" --no-use; nvm version 25 > /dev/null || nvm install 25'
+
 bat cache --build
 
 defaults write -g InitialKeyRepeat -float 10.0
