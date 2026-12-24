@@ -1,5 +1,4 @@
 local o = vim.o
-local g = vim.g
 
 o.termguicolors = true
 o.showmatch = true          -- show matching
@@ -46,32 +45,6 @@ vim.api.nvim_create_autocmd(
   { 'bufread', 'bufnewfile' },
   { pattern = { '*.gohtml' }, command = 'setf htmldjango' }
 )
-
--- Disable unused builtins
-local builtins = {
-  'gzip',
-  'zip',
-  'zipPlugin',
-  'tar',
-  'tarPlugin',
-  'getscript',
-  'getscriptPlugin',
-  'vimball',
-  'vimballPlugin',
-  '2html_plugin',
-  'matchit',
-  'matchparen',
-  'logiPat',
-  'rrhelper',
-  'netrw',
-  'netrwPlugin',
-  'netrwSettings',
-  'netrwFileHandlers',
-}
-
-for _, plugin in ipairs(builtins) do
-  g['loaded_' .. plugin] = 1
-end
 
 vim.cmd('set noshowmode')
 
