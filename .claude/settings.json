@@ -1,5 +1,25 @@
 {
+  "attribution": {
+    "commit": ""
+  },
+  "permissions": {
+    "defaultMode": "auto"
+  },
   "model": "opus",
+  "disableClaudeAiConnectors": true,
+  "hooks": {
+    "Notification": [
+      {
+        "matcher": "permission_prompt|elicitation_dialog|elicitation_url_dialog|agent_needs_input",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -c '{terminalSequence: \"\\u001b]777;notify;Claude Code;\\(.message // \"Needs your input\")\\u0007\"}'"
+          }
+        ]
+      }
+    ]
+  },
   "statusLine": {
     "type": "command",
     "command": "~/.claude/statusline-command.sh"
@@ -14,16 +34,10 @@
   },
   "modelSettings": {
     "claude-opus-5-6": {
-      "effortLevel": "high"
+      "effortLevel": "medium"
     }
   },
   "tui": "fullscreen",
   "theme": "auto",
-  "disableClaudeAiConnectors": true,
-  "attribution": {
-    "commit": ""
-  },
-  "permissions": {
-    "defaultMode": "auto"
-  }
+  "preferredNotifChannel": "notifications_disabled"
 }
