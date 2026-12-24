@@ -1,2 +1,3 @@
---theme="tokyonight_night"
---theme="tokyonight_day"
+--theme=auto:system
+--theme-dark="tokyonight_night"
+--theme-light="tokyonight_day"

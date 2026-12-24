@@ -2,7 +2,7 @@ promptToReturnFromSubprocess: false
 
 git:
   diffRenderers:
-    - command: delta --dark --paging=never --line-numbers
+    - command: delta --paging=never --line-numbers $(defaults read -g AppleInterfaceStyle > /dev/null 2>&1 && echo "--dark --syntax-theme tokyonight_night" || echo "--light --syntax-theme tokyonight_day")
     - command: difft --color=always --display=inline
       type: extDiff
   commitPrefix:
