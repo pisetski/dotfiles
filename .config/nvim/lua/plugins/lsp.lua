@@ -24,7 +24,6 @@ return {
       "intelephense",
       "pylsp",
       "rust_analyzer"
-
     }
 
     require("mason").setup()
@@ -107,6 +106,10 @@ return {
           vim.lsp.buf.format({ bufnr = args.buf, name = "oxfmt" })
         end
       end,
+    })
+
+    vim.lsp.config("harper_ls", {
+      settings = { ["harper-ls"] = vim.empty_dict() },
     })
 
     vim.lsp.config("pylsp", {
