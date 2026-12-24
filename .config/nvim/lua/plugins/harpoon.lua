@@ -11,26 +11,19 @@ return {
 
     vim.keymap.set("n", "<space>a", function() harpoon:list():add() end)
     vim.keymap.set("n", "<C-e>", function() harpoon.ui:toggle_quick_menu(harpoon:list()) end)
-    vim.keymap.set("n", "<C-c>", function()
-      local bufname = vim.fn.expand("%")
-
-      if string.find(bufname, "harpoon") then
-        harpoon.ui:toggle_quick_menu(harpoon:list())
-        return
-      end
-
-      vim.api.nvim_input('<C-c>')
-    end)
-    vim.keymap.set("n", "<Esc>", function()
-      vim.api.nvim_input('<Esc>')
-    end)
 
     -- Toggle previous & next buffers stored within Harpoon list
     vim.keymap.set("n", "<C-]>", function() harpoon:list():prev() end)
     vim.keymap.set("n", "<C-[>", function() harpoon:list():next() end)
+    -- Without its own mapping, <Esc> falls back to the <C-[> one
+    vim.keymap.set("n", "<Esc>", "<Esc>")
 
     harpoon:extend({
       UI_CREATE = function(cx)
+        vim.keymap.set("n", "<C-c>", function()
+          harpoon.ui:toggle_quick_menu(harpoon:list())
+        end, { buffer = cx.bufnr })
+
         vim.keymap.set("n", "<C-v>", function()
           harpoon.ui:select_menu_item({ vsplit = true })
         end, { buffer = cx.bufnr })
