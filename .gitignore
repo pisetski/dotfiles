@@ -1,6 +1,5 @@
 .config/nvim/plugin
 .config/github-copilot
-.config/git
 .config/nvm
 .config/gh/hosts.yml
 
