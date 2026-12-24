@@ -1,11 +1,11 @@
 # Use hardcoded brew prefix for faster startup
-if [[ -d "/opt/homebrew" ]]; then
-  FPATH="/opt/homebrew/share/zsh/site-functions:${FPATH}"
-elif [[ -d "/usr/local/Homebrew" ]]; then
-  FPATH="/usr/local/share/zsh/site-functions:${FPATH}"
+if [[ -d /opt/homebrew ]]; then
+  export HOMEBREW_PREFIX="/opt/homebrew"
 else
-  FPATH="$(brew --prefix)/share/zsh/site-functions:${FPATH}"
+  export HOMEBREW_PREFIX="/usr/local"
 fi
+path=("$HOMEBREW_PREFIX/bin" "$HOMEBREW_PREFIX/sbin" $path)
+fpath=("$HOMEBREW_PREFIX/share/zsh/site-functions" $fpath)
 
 # Added by OrbStack: command-line tools and integration
 # This won't be added again if you remove it.
