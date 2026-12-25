@@ -8,7 +8,10 @@
         {
           "id": "thinkingmachines/inkling-2-mini",
           "reasoning": true,
-          "input": ["text", "image"],
+          "input": [
+            "text",
+            "image"
+          ],
           "contextWindow": 32768,
           "maxTokens": 8192,
           "thinkingLevelMap": {
@@ -18,22 +21,18 @@
           }
         },
         {
-          "id": "qwen/qwen3.8-27b",
+          "id": "meta/muse-glimmer-1.5",
           "reasoning": true,
-          "input": ["text", "image"],
+          "input": [
+            "text",
+            "image"
+          ],
           "contextWindow": 32768,
           "maxTokens": 8192,
           "thinkingLevelMap": {
-            "off": "none",
+            "off": null,
             "minimal": null,
-            "high": null,
             "xhigh": "xhigh"
-          },
-          "samplingParamsByThinkingLevel": {
-            "off": {
-              "temperature": 0.7,
-              "top_p": 0.8
-            }
           }
         },
         {
