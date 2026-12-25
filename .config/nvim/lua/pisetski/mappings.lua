@@ -30,9 +30,10 @@ map('n', 'q', '<C-w>q')
 map('n', 'Q', ':tabclose<CR>')
 
 -- Quick-save the current buffer
-map('n', '<C-S>', '<C-c>:update<cr>')
-map('i', '<C-S>', '<C-c>:update<cr>')
-map('v', '<C-S>', '<C-c>:update<cr>')
+local save = '<cmd>silent update | echo "Saved: " .. expand("%:.")<cr>'
+map('n', '<C-S>', save)
+map('i', '<C-S>', '<C-c>' .. save)
+map('v', '<C-S>', '<C-c>' .. save)
 
 -- Copy into blackhole register, e.g., "_ciw
 map('n', '<leader>b', '"_')
